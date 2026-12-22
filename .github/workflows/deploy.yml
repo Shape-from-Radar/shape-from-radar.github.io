@@ -1,5 +1,5 @@
-# Publishes the site as it is in the repository. The default Pages deploy gives up after 10 minutes, which GitHub's
-# publishing queue has exceeded, so this waits up to 30.
+# Publishes the site as it is in the repository.
+# The deploy step waits up to 10 minutes, the most GitHub allows.
 name: Deploy to GitHub Pages
 on:
   push:
@@ -27,4 +27,4 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
-          timeout: 1800000
+          timeout: 600000

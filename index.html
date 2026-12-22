@@ -1,25 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shape from Radar: Panoramic Point Splatting</title>
-<meta name="description" content="Project page for Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures.">
-<style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#fff;color:#1f2024;
-       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;padding:0 1.5rem}
-  h1{font-size:1.6rem;font-weight:600;max-width:46rem;line-height:1.35;margin:0 0 1rem}
-  p{margin:.35rem 0;color:#5b5c63}
-  @media (prefers-color-scheme: dark){body{background:#1a1a1d;color:#e8e8ec}p{color:#a0a1a8}}
-</style>
+  <meta charset="utf-8">
+  <meta name="description" content="Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures">
+  <meta name="keywords" content="Shape from Radar, Panoramic Point Splatting, PPS, mmWave radar, rotating radar, differentiable rendering, point splatting, novel view synthesis, 3D geometry, inverse rendering">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</title>
+
+  <meta property="og:title" content="Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures">
+  <meta property="og:description" content="Under review. Cornell Tech.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures">
+  <meta name="twitter:description" content="Under review. Cornell Tech.">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/page.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+  <script>
+    (function () { var t = null; try { t = localStorage.getItem('sfr-theme'); } catch (e) {}
+      if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t); })();
+  </script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
 </head>
 <body>
-<main>
-  <h1>Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</h1>
-  <p>Adnan Armouti &middot; Rajalakshmi Nandakumar</p>
-  <p>Cornell Tech</p>
-  <p style="margin-top:1.5rem">Project page coming soon.</p>
-</main>
+
+<button id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle light/dark">
+  <i id="theme-icon" class="fas fa-moon"></i>
+</button>
+
+<div class="main-content">
+
+<!-- A1 hero -->
+<section class="hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures</h1>
+          <div class="is-size-4 publication-authors" style="margin-bottom: 0.75rem;">
+            <span class="venue-badge">Under Review</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a><a class="orcid-link" href="https://orcid.org/0000-0002-4448-3089" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a>,</span>
+            <span class="author-block">
+              <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a><a class="orcid-link" href="https://orcid.org/0000-0002-1601-148X" target="_blank" rel="noopener" aria-label="ORCID"><i class="fab fa-orcid"></i></a></span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Cornell Tech, New York, NY, USA</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a id="btn-paper" class="button is-normal is-rounded is-coming-soon" aria-disabled="true" tabindex="-1">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+              </span>
+              <span class="link-block">
+                <a id="btn-code" class="button is-normal is-rounded is-coming-soon" aria-disabled="true" tabindex="-1">
+                  <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+              </span>
+              <span class="link-block">
+                <a id="btn-poster" class="button is-normal is-rounded is-coming-soon" aria-disabled="true" tabindex="-1">
+                  <span class="icon"><i class="fas fa-image"></i></span><span>Poster</span></a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- A2 teaser (Fig. 1) -->
+<section class="section" id="teaser">
+  <div class="container is-max-widescreen">
+    <div class="figure">
+      <img class="themed" data-light="./static/images/teaser_light.png" data-dark="./static/images/teaser_dark.png"
+           src="./static/images/teaser_light.png" width="2806" height="765"
+           alt="Radar-only input of a rotating radar; the 3D geometry fitted by PPS beside Radar Fields, DART, RadarSplat and LiDAR; a held-out radar view, real and rendered by PPS, Radar Fields and DART.">
+    </div>
+    <p class="caption has-text-centered"><strong>One PPS fit of a rotating mmWave radar recovers the scene's 3D geometry (1) and synthesizes novel radar views (2).</strong> Fit to all <span data-tex="sec/0_teaser.tex">75</span> rotations (left; five shown); LiDAR for evaluation only; (2) is a held-out rotation from another pass.</p>
+  </div>
+</section>
+
+
+<!-- A3 abstract -->
+<section class="section" id="abstract">
+  <div class="container is-max-widescreen">
+    <div class="abstract-box">
+      <h2 class="title is-3 section-title">Abstract</h2>
+      <p class="section-desc">Millimeter-wave radar sees through adverse weather that breaks cameras and LiDAR, but forward-facing deployments view a scene from few angles, record sparse specular returns and cannot resolve geometry. Rotating radar apertures instead record hundreds of 360-degree views. Existing differentiable radar renderers synthesize novel views and geometry but render only real-valued power and ignore the rotating aperture's phase coherence and image formation. Signal processing methods recover geometry but cannot synthesize novel views. We present Panoramic Point Splatting (PPS), a differentiable renderer co-designed for the rotating aperture. We render the complex returns of oriented points through the radar's own image formation and fit their positions, normals and materials to every rotation. As the render follows the radar's acquisition, fitting moves points toward the scatterers that produce the returns, and the radar reconstruction and geometry improve together. To fit hundreds of rotations, PPS splats each point only into the azimuth beams and range bins where focusing makes it compact. On 428 held-out views, PPS reaches a range-azimuth correlation of 0.579, against at most 0.458 for differentiable renderers. On 42 sequences from two radars, its Chamfer distance is 29.0/24.7 cm, against 131.2/132.9 cm for prior renderers and 40.5/37.6 cm for back-projection.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- A4 method (Fig. 2) -->
+<section class="section" id="method">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Method Overview</h2>
+    <p class="section-desc wide">A rotating radar turns a vertical antenna array on a short arm while the robot drives, and
+      forms one 360&deg; radar image per rotation by focusing over the arm's slots and beamforming over its channels.
+      PPS represents the scene as oriented points, each with a position, a surface normal and an ITU-R&nbsp;P.2040
+      material, seeded where radar detections repeat across many rotations. It renders the complex return of every point
+      along a single TX&rarr;point&rarr;RX path through the radar's own image formation, so the relative phase across slots
+      and channels, which forms the real radar image, is modelled and supervised by the image loss. Fitting the render to
+      the real images of every rotation moves the points toward the scatterers that produce the returns.</p>
+    <div class="figure">
+      <img class="themed" data-light="./static/images/overview_light.png" data-dark="./static/images/overview_dark.png"
+           src="./static/images/overview_light.png" width="2806" height="724" loading="lazy"
+           alt="PPS overview: radar-initialized oriented points with geometry, normals and materials are splatted with an amplitude, a round-trip phase, a range splat and an azimuth footprint into a rendered volume, which deconvolution and the radar's image formation turn into a range-azimuth-elevation cube compared with the real radar image.">
+    </div>
+    <p class="caption has-text-centered">Oriented points are splatted into the focused volume; deconvolution returns the per-slot signal, and the radar's image formation gives the cube the loss compares with the real image. Green: forward. Red: gradients. Grey: fixed.</p>
+  </div>
+</section>
+
+
+<!-- A10 splat explainer -->
+<section class="section" id="splat">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">A Rotating Radar Captures 360&deg; Views as the Robot Moves</h2>
+    <div class='figure'><video id='capture-video' class='themed' data-light='./static/videos/capture_light.mp4' data-dark='./static/videos/capture_dark.mp4' src='./static/videos/capture_light.mp4' width='1280' height='360' style='aspect-ratio:1280 / 360' autoplay muted loop playsinline preload='auto'></video></div>
+    <p class="caption has-text-centered" id="splat-caption">TextRadar&rsquo;s cascade radar spins on a robot and records a 360&deg; image every rotation; 9 TX &times; 16 RX form 86 virtual antennas in elevation. Right: real images and PPS renders. Schematic robot.</p>
+  </div>
+</section>
+
+
+<!-- A13 Fig. 3: naive vs PPS rendering -->
+<section class="section" id="focused">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Splatting in the Focused Range-Azimuth Domain</h2>
+    <p class="section-desc wide">Rendering every slot of hundreds of rotations exactly is intractable, and splatting points
+      straight into the radar image fails, because the focusing kernel changes with the elevation row. PPS instead splats
+      each point into a focused volume, only into the few azimuth beams and range bins where focusing makes it compact,
+      and a deconvolution returns that volume to the per-slot signal that the radar's image formation takes.</p>
+    <div class='pair-grid seq-pair'><div class='figure'><video id='fig3-naive' class='themed' data-light='./static/videos/fig3_naive_light.mp4' data-dark='./static/videos/fig3_naive_dark.mp4' src='./static/videos/fig3_naive_light.mp4' width='1280' height='536' style='aspect-ratio:1280 / 536' muted playsinline preload='auto'></video></div><div class='figure'><video id='fig3-pps' class='themed' data-light='./static/videos/fig3_pps_light.mp4' data-dark='./static/videos/fig3_pps_dark.mp4' src='./static/videos/fig3_pps_light.mp4' width='1280' height='536' style='aspect-ratio:1280 / 536' muted playsinline preload='auto'></video></div></div>
+    <p class="caption has-text-centered" id="fig3-caption">Both renderers form the same image. Naive synthesizes 399,360 values per point; PPS splats each point into 23 beams &times; 15 range bins (2,760 taps) and deconvolves once, at about a seventh of the per-slot cost.</p>
+  </div>
+</section>
+
+
+<!-- A5 radar images over all fitted rotations -->
+<section class="section" id="images">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Radar Image Reconstruction on the Fitted Rotations</h2>
+    <div data-videos="train" class="player">
+      <div class="controls">
+        <label>Sequence <select aria-label="Sequence"></select></label>
+        <span class="ctl-group">
+          <button class="prev chip" type="button" aria-label="Previous rotation">&lsaquo;</button><button class="play chip" type="button">Play</button><button class="next chip" type="button" aria-label="Next rotation">&rsaquo;</button>
+        </span>
+        <input type="range" min="0" max="0" value="0" aria-label="Rotation">
+        <span class="readout"></span>
+        <label>Speed <select class="rate" aria-label="Speed"><option value="0.5">0.5&times;</option><option value="1" selected>1&times;</option><option value="2">2&times;</option></select></label>
+      </div>
+      <div class="video-card">
+        <div class="video-heads" style="grid-template-columns:19.5652% 19.5652% 19.5652% 19.5652% 19.5652%;column-gap:0.5435%"><span>Real</span><span>PPS (ours)</span><span>RadarSplat</span><span>Radar Fields</span><span>DART</span></div>
+        <div class="video-wrap"><video muted playsinline preload="auto" width="1472" height="368" style="aspect-ratio:1472 / 368"></video><div class="na" style="left:40.2174%;width:19.5652%;height:19.5652%">n/a</div></div>
+      </div>
+      <p class="caption">Top: 360&deg; range&ndash;azimuth image (max over elevation). Bottom: azimuth&ndash;elevation image (max over range). Each method after its per-sequence gain, on one log scale; PPS is its own single-bounce render. RadarSplat renders range&ndash;azimuth only.</p>
+    </div>
+    <div class="sec-table">
+    <div class='ds-toggle'><div class='ds-btns'><button type='button' class='chip ds-btn is-on' data-ds='PanoRadar' aria-pressed='true'>PanoRadar</button><button type='button' class='chip ds-btn' data-ds='TextRadar' aria-pressed='false'>TextRadar</button></div><div class='table-wrap ds-pane' data-ds='PanoRadar'><table class='num-table' data-best='col'><thead><tr><th>Method</th><th>r<sub>log</sub>&thinsp;↑</th><th>r<sub>lin</sub>&thinsp;↑</th><th>MAE dB&thinsp;↓</th><th>RA corr&thinsp;↑</th><th>RA SSIM&thinsp;↑</th><th>RA PSNR&thinsp;↑</th></tr></thead><tbody><tr><td>RadarSplat</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / r_log|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / r_lin|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / MAE dB|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / RA corr|'>0.543</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / RA SSIM|'>0.899</td><td data-src='main_heatmap.tex|RadarSplat|PanoRadar (18) / RA PSNR|'>33.7</td></tr><tr><td>Radar Fields</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / r_log|'>0.700</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / r_lin|'>0.519</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / MAE dB|'>11.02</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / RA corr|'>0.565</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / RA SSIM|'>0.696</td><td data-src='main_heatmap.tex|Radar Fields|PanoRadar (18) / RA PSNR|'>30.5</td></tr><tr><td>DART</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / r_log|'>0.716</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / r_lin|'>0.359</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / MAE dB|'>7.23</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / RA corr|'>0.428</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / RA SSIM|'>0.857</td><td data-src='main_heatmap.tex|DART|PanoRadar (18) / RA PSNR|'>34.9</td></tr><tr><td class='ours'>PPS (ours)</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / r_log|'>0.826</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / r_lin|'>0.930</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / MAE dB|'>5.40</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / RA corr|'>0.947</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / RA SSIM|'>0.991</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|PanoRadar (18) / RA PSNR|'>50.2</td></tr></tbody></table></div><div class='table-wrap ds-pane' hidden data-ds='TextRadar'><table class='num-table' data-best='col'><thead><tr><th>Method</th><th>r<sub>log</sub>&thinsp;↑</th><th>r<sub>lin</sub>&thinsp;↑</th><th>MAE dB&thinsp;↓</th><th>RA corr&thinsp;↑</th><th>RA SSIM&thinsp;↑</th><th>RA PSNR&thinsp;↑</th></tr></thead><tbody><tr><td>RadarSplat</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / r_log|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / r_lin|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / MAE dB|'>n/a</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / RA corr|'>0.492</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / RA SSIM|'>0.919</td><td data-src='main_heatmap.tex|RadarSplat|TextRadar (24) / RA PSNR|'>33.8</td></tr><tr><td>Radar Fields</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / r_log|'>0.719</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / r_lin|'>0.461</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / MAE dB|'>10.87</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / RA corr|'>0.511</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / RA SSIM|'>0.604</td><td data-src='main_heatmap.tex|Radar Fields|TextRadar (24) / RA PSNR|'>27.0</td></tr><tr><td>DART</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / r_log|'>0.725</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / r_lin|'>0.298</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / MAE dB|'>7.42</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / RA corr|'>0.399</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / RA SSIM|'>0.752</td><td data-src='main_heatmap.tex|DART|TextRadar (24) / RA PSNR|'>31.4</td></tr><tr><td class='ours'>PPS (ours)</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / r_log|'>0.785</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / r_lin|'>0.851</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / MAE dB|'>6.32</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / RA corr|'>0.907</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / RA SSIM|'>0.979</td><td class='best' data-src='main_heatmap.tex|PPS (ours)|TextRadar (24) / RA PSNR|'>46.0</td></tr></tbody></table></div></div>
+    <p class="caption">r<sub>log</sub>, r<sub>lin</sub>: Pearson r of rendered vs. real range&ndash;azimuth&ndash;elevation images (log, linear) after a per-sequence gain; MAE dB: their mean absolute error. RA corr, SSIM, PSNR: on the 360&deg; range&ndash;azimuth image. Means over sequences.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- A6 interactive 3D viewer -->
+<section class="section" id="geometry">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: 3D Geometry from Radar Alone</h2>
+    <div id="geo">
+      <div class="controls">
+        <label>Sequence <select id="geo-seq" aria-label="Sequence"></select></label>
+        <label>Point size <input id="geo-size" type="range" min="1" max="5" step="0.5" value="2"></label>
+        <label><input id="geo-sync" type="checkbox" checked> Link cameras</label>
+        <button id="geo-reset" class="chip" type="button">Reset view</button>
+        <span class="colourbar">0 <span class="ramp"></span> 25&nbsp;cm</span>
+      </div>
+      <div class="chips" id="geo-methods"></div>
+      <div class="viewer-grid" id="geo-grid"></div>
+      <p class="caption">Points as scored in Table&nbsp;3, coloured by distance to the LiDAR ground truth (0&ndash;25&nbsp;cm); LiDAR (evaluation only) shaded by height. At most 100,000 points per cloud. Drag to orbit, right-drag to pan, scroll to zoom.</p>
+    </div>
+    <div class="sec-table">
+    <div class='ds-toggle'><div class='ds-btns'><button type='button' class='chip ds-btn is-on' data-ds='PanoRadar' aria-pressed='true'>PanoRadar</button><button type='button' class='chip ds-btn' data-ds='TextRadar' aria-pressed='false'>TextRadar</button></div><div class='table-wrap ds-pane' data-ds='PanoRadar'><table class='num-table' data-best='col'><thead><tr><th>Method</th><th>P@5&thinsp;↑</th><th>F@5&thinsp;↑</th><th>P@10&thinsp;↑</th><th>F@10&thinsp;↑</th><th>P@25&thinsp;↑</th><th>F@25&thinsp;↑</th><th>CD (cm)&thinsp;↓</th><th>HD (cm)&thinsp;↓</th></tr></thead><tbody><tr><td>RadarSplat</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / P@5|'>0.024</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / F@5|'>0.020</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / P@10|'>0.059</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / F@10|'>0.050</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / P@25|'>0.156</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / F@25|'>0.124</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / CD|'>180.2</td><td data-src='main_geometry.tex|RadarSplat|PanoRadar (18) / HD|'>203.7</td></tr><tr><td>Radar Fields</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / P@5|'>0.045</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / F@5|'>0.080</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / P@10|'>0.109</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / F@10|'>0.194</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / P@25|'>0.240</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / F@25|'>0.381</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / CD|'>131.2</td><td data-src='main_geometry.tex|Radar Fields|PanoRadar (18) / HD|'>127.2</td></tr><tr><td>DART</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / P@5|'>0.036</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / F@5|'>0.065</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / P@10|'>0.079</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / F@10|'>0.144</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / P@25|'>0.184</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / F@25|'>0.306</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / CD|'>192.1</td><td data-src='main_geometry.tex|DART|PanoRadar (18) / HD|'>188.9</td></tr><tr><td>Coherent BP</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / P@5|'>0.298</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / F@5|'>0.411</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / P@10|'>0.506</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / F@10|'>0.629</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / P@25|'>0.792</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / F@25|'>0.864</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / CD|'>40.5</td><td data-src='main_geometry.tex|Coherent BP|PanoRadar (18) / HD|'>21.6</td></tr><tr><td>Beamforming + CFAR</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / P@5|'>0.354</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / F@5|'>0.374</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / P@10|'>0.579</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / F@10|'>0.527</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / P@25|'>0.878</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / F@25|'>0.731</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / CD|'>42.2</td><td data-src='main_geometry.tex|Beamforming + CFAR|PanoRadar (18) / HD|'>36.5</td></tr><tr><td class='ours'>PPS (ours)</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / P@5|'>0.474</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / F@5|'>0.486</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / P@10|'>0.694</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / F@10|'>0.707</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / P@25|'>0.911</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / F@25|'>0.908</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / CD|'>29.0</td><td class='best' data-src='main_geometry.tex|PPS (ours)|PanoRadar (18) / HD|'>14.1</td></tr></tbody></table></div><div class='table-wrap ds-pane' hidden data-ds='TextRadar'><table class='num-table' data-best='col'><thead><tr><th>Method</th><th>P@5&thinsp;↑</th><th>F@5&thinsp;↑</th><th>P@10&thinsp;↑</th><th>F@10&thinsp;↑</th><th>P@25&thinsp;↑</th><th>F@25&thinsp;↑</th><th>CD (cm)&thinsp;↓</th><th>HD (cm)&thinsp;↓</th></tr></thead><tbody><tr><td>RadarSplat</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / P@5|'>0.023</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / F@5|'>0.020</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / P@10|'>0.057</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / F@10|'>0.049</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / P@25|'>0.157</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / F@25|'>0.126</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / CD|'>167.2</td><td data-src='main_geometry.tex|RadarSplat|TextRadar (24) / HD|'>189.8</td></tr><tr><td>Radar Fields</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / P@5|'>0.043</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / F@5|'>0.077</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / P@10|'>0.099</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / F@10|'>0.178</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / P@25|'>0.214</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / F@25|'>0.347</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / CD|'>132.9</td><td data-src='main_geometry.tex|Radar Fields|TextRadar (24) / HD|'>137.9</td></tr><tr><td>DART</td><td data-src='main_geometry.tex|DART|TextRadar (24) / P@5|'>0.034</td><td data-src='main_geometry.tex|DART|TextRadar (24) / F@5|'>0.062</td><td data-src='main_geometry.tex|DART|TextRadar (24) / P@10|'>0.074</td><td data-src='main_geometry.tex|DART|TextRadar (24) / F@10|'>0.134</td><td data-src='main_geometry.tex|DART|TextRadar (24) / P@25|'>0.173</td><td data-src='main_geometry.tex|DART|TextRadar (24) / F@25|'>0.289</td><td data-src='main_geometry.tex|DART|TextRadar (24) / CD|'>175.0</td><td data-src='main_geometry.tex|DART|TextRadar (24) / HD|'>179.4</td></tr><tr><td>Coherent BP</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / P@5|'>0.275</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / F@5|'>0.365</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / P@10|'>0.469</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / F@10|'>0.584</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / P@25|'>0.779</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / F@25|'>0.862</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / CD|'>37.6</td><td data-src='main_geometry.tex|Coherent BP|TextRadar (24) / HD|'>22.0</td></tr><tr><td>Beamforming + CFAR</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / P@5|'>0.292</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / F@5|'>0.317</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / P@10|'>0.511</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / F@10|'>0.491</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / P@25|'>0.857</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / F@25|'>0.756</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / CD|'>46.0</td><td data-src='main_geometry.tex|Beamforming + CFAR|TextRadar (24) / HD|'>32.3</td></tr><tr><td class='ours'>PPS (ours)</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / P@5|'>0.444</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / F@5|'>0.475</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / P@10|'>0.653</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / F@10|'>0.685</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / P@25|'>0.885</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / F@25|'>0.906</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / CD|'>24.7</td><td class='best' data-src='main_geometry.tex|PPS (ours)|TextRadar (24) / HD|'>13.4</td></tr></tbody></table></div></div>
+    <p class="caption">P@t: share of points within t&nbsp;cm of the LiDAR. F@t: harmonic mean of P@t and coverage (share of the radar-visible LiDAR within t of the points). CD: pooled RMS of both directed distances; HD: the larger mean directed distance.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- A7 held-out views -->
+<section class="section" id="heldout">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Results: Novel Views at Held-Out Poses</h2>
+    <div data-videos="heldout" class="player">
+      <div class="controls">
+        <label>Window <select aria-label="Window"></select></label>
+        <span class="ctl-group">
+          <button class="prev chip" type="button" aria-label="Previous view">&lsaquo;</button><button class="play chip" type="button">Play</button><button class="next chip" type="button" aria-label="Next view">&rsaquo;</button>
+        </span>
+        <input type="range" min="0" max="0" value="0" aria-label="Held-out view">
+        <span class="readout"></span>
+        <label>Speed <select class="rate" aria-label="Speed"><option value="0.25">0.25&times;</option><option value="0.5" selected>0.5&times;</option><option value="1">1&times;</option></select></label>
+      </div>
+      <div class="video-card">
+        <div class="video-heads" style="grid-template-columns:19.5652% 19.5652% 19.5652% 19.5652% 19.5652%;column-gap:0.5435%"><span>Real</span><span>PPS (ours)</span><span>RadarSplat</span><span>Radar Fields</span><span>DART</span></div>
+        <div class="video-wrap"><video muted playsinline preload="auto" width="1472" height="368" style="aspect-ratio:1472 / 368"></video><div class="na" style="left:40.2174%;width:19.5652%;height:19.5652%">n/a</div></div>
+      </div>
+      <p class="caption">Held-out views of each TextRadar window in time order: all 428 test views of Table&nbsp;4, shown as above. PPS is its own single-bounce render. PanoRadar has no held-out views.</p>
+    </div>
+    <div class="sec-table">
+    <div class='table-wrap'><table class='num-table' data-best='col'><thead><tr><th>Method</th><th>r<sub>log</sub>&thinsp;↑</th><th>r<sub>lin</sub>&thinsp;↑</th><th>MAE dB&thinsp;↓</th><th>RA corr&thinsp;↑</th><th>RA SSIM&thinsp;↑</th><th>RA PSNR&thinsp;↑</th></tr></thead><tbody><tr><td>RadarSplat</td><td data-src='main_heldout_col.tex|RadarSplat|r_log|'>n/a</td><td data-src='main_heldout_col.tex|RadarSplat|r_lin|'>n/a</td><td data-src='main_heldout_col.tex|RadarSplat|MAE dB|'>n/a</td><td data-src='main_heldout_col.tex|RadarSplat|RA corr|'>0.264</td><td data-src='main_heldout_col.tex|RadarSplat|RA SSIM|'>0.895</td><td data-src='main_heldout_col.tex|RadarSplat|RA PSNR|'>29.2</td></tr><tr><td>Radar Fields</td><td data-src='main_heldout_col.tex|Radar Fields|r_log|'>0.682</td><td data-src='main_heldout_col.tex|Radar Fields|r_lin|'>0.400</td><td data-src='main_heldout_col.tex|Radar Fields|MAE dB|'>11.12</td><td data-src='main_heldout_col.tex|Radar Fields|RA corr|'>0.458</td><td data-src='main_heldout_col.tex|Radar Fields|RA SSIM|'>0.609</td><td data-src='main_heldout_col.tex|Radar Fields|RA PSNR|'>27.0</td></tr><tr><td>DART</td><td data-src='main_heldout_col.tex|DART|r_log|'>0.701</td><td data-src='main_heldout_col.tex|DART|r_lin|'>0.277</td><td data-src='main_heldout_col.tex|DART|MAE dB|'>7.68</td><td data-src='main_heldout_col.tex|DART|RA corr|'>0.383</td><td data-src='main_heldout_col.tex|DART|RA SSIM|'>0.766</td><td data-src='main_heldout_col.tex|DART|RA PSNR|'>31.9</td></tr><tr><td class='ours'>PPS (ours)</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|r_log|'>0.703</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|r_lin|'>0.463</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|MAE dB|'>7.48</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|RA corr|'>0.579</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|RA SSIM|'>0.936</td><td class='best' data-src='main_heldout_col.tex|PPS (ours)|RA PSNR|'>38.5</td></tr></tbody></table></div>
+    <p class="caption">Held-out rotations of other passes within 0.10&nbsp;m of the training path, each method at its training gain; metrics as in Table&nbsp;2, means over windows. Bold: the best value among the methods shown.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- A9 tables -->
+<!-- A8 additional geometry -->
+<section class="section" id="more-geometry">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Additional Geometry Results</h2>
+    <div id="stills">
+      <div class="controls">
+        <label>Sequence <select id="still-seq" aria-label="Sequence"></select></label>
+        <span class="ctl-group"><button id="still-prev" class="chip" type="button" aria-label="Previous sequence">&lsaquo;</button><button id="still-next" class="chip" type="button" aria-label="Next sequence">&rsaquo;</button></span>
+      </div>
+      <div class="still-card">
+        <div class="still-heads"><span>LiDAR (evaluation only)</span><span>PPS (ours)</span><span>Coherent BP</span><span>Beamforming + CFAR</span><span>Radar Fields</span></div>
+        <img id="still-img" alt="" decoding="async" width="1862" height="234" style="aspect-ratio:1862 / 234">
+      </div>
+      <p class="caption">Each method's scored points, coloured by distance to the LiDAR ground truth (0&ndash;25&nbsp;cm); the LiDAR column is shaded by height.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Acknowledgements: the author's wording, from site.json -->
+<section class="section" id="acknowledgements">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Acknowledgements</h2>
+    <p class="section-desc wide">We thank Professor Mingmin Zhao, Haowen Lai and the WAVES Lab at the University of Pennsylvania for their efforts in collecting the <a href="https://github.com/penn-waves-lab/PanoRadar" target="_blank" rel="noopener">PanoRadar</a> and <a href="https://huggingface.co/datasets/pennwaveslab/TextRadar-Dataset" target="_blank" rel="noopener">TextRadar</a> data and for sharing access to the datasets.</p>
+    <p class="section-desc wide">This research is supported by the NVIDIA Academic Grant Program using NVIDIA H100 GPUs on NVIDIA Brev and the NVIDIA CUDA Toolkit. We thank NVIDIA Corporation for this support.</p>
+  </div>
+</section>
+
+
+<!-- BibTeX hidden until the arXiv page is posted (author, 22 Dec); restore by removing this comment wrapper.
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">BibTeX</h2>
+    <div class="bib-wrap">
+      <button id="bib-copy" class="chip" type="button" aria-label="Copy BibTeX">Copy</button>
+      <pre id="bibtex"><code>@article{armouti2026shape,
+  title   = {Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures},
+  author  = {Armouti, Adnan and Nandakumar, Rajalakshmi},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+-->
+
+
+<!-- Related work -->
+<section class="section" id="related">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 section-title">Related Work</h2>
+    <div class="rel-list">
+    <article class="rel-entry">
+      <span class="rel-venue">ECCV 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/mmir/mmir_a_raytrace.mp4" data-dark="./static/related/mmir/mmir_a_raytrace_dark.mp4" data-light-poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" data-dark-poster="./static/related/mmir/mmir_a_raytrace_dark_poster.jpg" src="./static/related/mmir/mmir_a_raytrace.mp4" poster="./static/related/mmir/mmir_a_raytrace_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/mmir/mmir_b_dense.mp4" data-dark="./static/related/mmir/mmir_b_dense_dark.mp4" data-light-poster="./static/related/mmir/mmir_b_dense_poster.jpg" data-dark-poster="./static/related/mmir/mmir_b_dense_dark_poster.jpg" src="./static/related/mmir/mmir_b_dense.mp4" poster="./static/related/mmir/mmir_b_dense_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener">mmIR: Frequency-Space Inverse Rendering for 3D Millimeter-Wave Radar ADC Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first FMCW radar inverse renderer that fits a differentiable, physics-based ray tracing forward model to real captures, then re-renders from dense virtual apertures to synthesise high-resolution 3D radar data.</p>
+        <nav class="rel-links"><a href="https://mmwave-inverse-rendering.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://doi.org/10.1007/978-3-032-37359-5_9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/mmWave-Inverse-Rendering" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://www.youtube.com/watch?v=UjcEwDx3bns" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1E5c7vM5N7udhou3jiCmoKmwWtcAGs6Rg/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">NeurIPS 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/3dps/3dps_a_splat_light.mp4" data-dark="./static/related/3dps/3dps_a_splat_dark.mp4" data-light-poster="./static/related/3dps/3dps_a_splat_light_poster.jpg" data-dark-poster="./static/related/3dps/3dps_a_splat_dark_poster.jpg" src="./static/related/3dps/3dps_a_splat_light.mp4" poster="./static/related/3dps/3dps_a_splat_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/3dps/3dps_b_ramap_light.mp4" data-dark="./static/related/3dps/3dps_b_ramap_dark.mp4" data-light-poster="./static/related/3dps/3dps_b_ramap_light_poster.jpg" data-dark-poster="./static/related/3dps/3dps_b_ramap_dark_poster.jpg" src="./static/related/3dps/3dps_b_ramap_light.mp4" poster="./static/related/3dps/3dps_b_ramap_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://3d-point-splatting.github.io/" target="_blank" rel="noopener">3D Point Splatting for mmWave Radar Novel View Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://adamgao1996.github.io/" target="_blank" rel="noopener">Yixuan Gao</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first differentiable point splatting renderer for radar novel view synthesis: oriented, material-aware 3D points splat into range bins via a PSF, yielding complex ADC, range profiles and RA maps from one model.</p>
+        <nav class="rel-links"><a href="https://3d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://arxiv.org/abs/2609.11894" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a><a href="https://github.com/adnan-armouti/3D-Point-Splatting" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>code</a><a href="https://recorder-v3.slideslive.com/?share=115217&amp;s=0eaef98b-ef36-45d9-9c6e-190b46abb0e4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6Z"/></svg>video</a><a href="https://drive.google.com/file/d/1CDRvIcdgemgewgn5o9qEdWCveWDxPmW3/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 14H4l3.5-4.5 2.5 3L13.5 12Zm-11-7.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5Z"/></svg>poster</a></nav>
+      </div>
+    </article>
+    <article class="rel-entry">
+      <span class="rel-venue">arXiv 2026</span>
+      <div class="rel-fig"><video class="rel-clip is-active" data-light="./static/related/4dps/4dps_a_scene_light.mp4" data-dark="./static/related/4dps/4dps_a_scene_dark.mp4" data-light-poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_a_scene_dark_poster.jpg" src="./static/related/4dps/4dps_a_scene_light.mp4" poster="./static/related/4dps/4dps_a_scene_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video><video class="rel-clip" data-light="./static/related/4dps/4dps_b_md_light.mp4" data-dark="./static/related/4dps/4dps_b_md_dark.mp4" data-light-poster="./static/related/4dps/4dps_b_md_light_poster.jpg" data-dark-poster="./static/related/4dps/4dps_b_md_dark_poster.jpg" src="./static/related/4dps/4dps_b_md_light.mp4" poster="./static/related/4dps/4dps_b_md_light_poster.jpg" width="476" height="400" style="aspect-ratio:476 / 400" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+      <div class="rel-body">
+        <a class="rel-title" href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener">4D Point Splatting for mmWave Radar Micro-Doppler Differentiable Rendering and Novel Motion Synthesis</a>
+        <p class="rel-authors"><a href="https://adnan-armouti.github.io/" target="_blank" rel="noopener">Adnan Armouti</a>, <a href="https://thooomasqian.github.io/" target="_blank" rel="noopener">Guanyue Qian</a>, <a href="https://rajalakshminandakumar.com/" target="_blank" rel="noopener">Rajalakshmi Nandakumar</a></p>
+        <p class="rel-note">The first differentiable point splatting renderer to fit a moving person to a real radar capture: points carrying material, normal and velocity splat into range and Doppler bins, so the micro-Doppler matches the recording.</p>
+        <nav class="rel-links"><a href="https://4d-point-splatting.github.io/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8ZM12 4.04c.64.93 1.19 2.2 1.5 3.96h-3c.31-1.76.86-3.03 1.5-3.96ZM4.26 14a8 8 0 0 1 0-4h3.38a16.6 16.6 0 0 0 0 4Zm.84 2h2.95c.32 1.3.78 2.5 1.38 3.56A8 8 0 0 1 5.1 16Zm2.95-8H5.1a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.05 8ZM12 19.96c-.64-.93-1.19-2.2-1.5-3.96h3c-.31 1.76-.86 3.03-1.5 3.96ZM13.8 14h-3.6a14.4 14.4 0 0 1 0-4h3.6a14.4 14.4 0 0 1 0 4Zm.77 5.56c.6-1.06 1.06-2.26 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56ZM16.36 14a16.6 16.6 0 0 0 0-4h3.38a8 8 0 0 1 0 4Z"/></svg>project page</a><a href="https://arxiv.org/abs/2611.08342" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 2 4.5 4.5H14ZM8 13h8v1.5H8Zm0 3.5h8V18H8Z"/></svg>paper</a></nav>
+      </div>
+    </article>
+    </div>
+  </div>
+</section>
+
+</div>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p style="font-size: 0.85rem; color: var(--muted);">
+            Copyright &copy; 2025&ndash;2026 Cornell University. All Rights Reserved.
+            Use of &ldquo;Panoramic Point Splatting (PPS) / Shape from Radar (SfR)&rdquo; is permitted for educational,
+            research, and non-profit purposes under the
+            <a href="./LICENSE">Cornell University license</a> (CTL docket 12012).
+            For commercial use, contact Cornell&rsquo;s Center for Technology Licensing
+            (<a href="mailto:ctl-connect@cornell.edu">ctl-connect@cornell.edu</a>).
+          </p>
+          <p style="font-size: 0.8rem; color: var(--muted);">
+            Radar data: <a href="https://github.com/penn-waves-lab/PanoRadar" target="_blank" rel="noopener">PanoRadar</a> (Lai et al., MobiCom 2024) and the <a href="https://huggingface.co/datasets/pennwaveslab/TextRadar-Dataset" target="_blank" rel="noopener">TextRadar Dataset</a> (Lai et al., 2026,
+            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).
+          </p>
+          <p style="font-size: 0.8rem; color: var(--muted);">
+            Page template adapted from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>.
+            3D viewer built with three.js (MIT License).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>window.SFR_DATA = {"methods":[{"key":"lidar","label":"LiDAR (evaluation only)","short":"LiDAR"},{"key":"pps","label":"PPS (ours)","short":"PPS"},{"key":"bp","label":"Coherent BP","short":"BP"},{"key":"cfar","label":"Beamforming + CFAR","short":"BF+CFAR"},{"key":"rs","label":"RadarSplat","short":"RS"},{"key":"rf","label":"Radar Fields","short":"RF"},{"key":"dart","label":"DART","short":"DART"}],"default_methods":["lidar","pps","bp","rs","rf","dart"],"geo_seqs":[{"name":"towne_extra-003","dataset":"PanoRadar","cloud":"static/clouds/towne_extra-003.js"},{"name":"art_library-003","dataset":"PanoRadar","cloud":"static/clouds/art_library-003.js"},{"name":"leidy_lab-007","dataset":"PanoRadar","cloud":"static/clouds/leidy_lab-007.js"},{"name":"moore_2f_w01a","dataset":"TextRadar","cloud":"static/clouds/moore_2f_w01a.js"},{"name":"moore_3fa_w01a","dataset":"TextRadar","cloud":"static/clouds/moore_3fa_w01a.js"}],"train":[{"name":"3401_Walnut-005","dataset":"PanoRadar","video":"static/media/3401_Walnut-005_train.mp4","n":24,"fps":8,"unit":"Rotation"},{"name":"art_library-003","dataset":"PanoRadar","video":"static/media/art_library-003_train.mp4","n":105,"fps":8,"unit":"Rotation"},{"name":"leidy_lab-002","dataset":"PanoRadar","video":"static/media/leidy_lab-002_train.mp4","n":92,"fps":8,"unit":"Rotation"},{"name":"leidy_lab-006","dataset":"PanoRadar","video":"static/media/leidy_lab-006_train.mp4","n":76,"fps":8,"unit":"Rotation"},{"name":"leidy_lab-007","dataset":"PanoRadar","video":"static/media/leidy_lab-007_train.mp4","n":150,"fps":8,"unit":"Rotation"},{"name":"leidy_lab-008","dataset":"PanoRadar","video":"static/media/leidy_lab-008_train.mp4","n":196,"fps":8,"unit":"Rotation"},{"name":"leidy_lab-009","dataset":"PanoRadar","video":"static/media/leidy_lab-009_train.mp4","n":391,"fps":8,"unit":"Rotation"},{"name":"levine_extra-000","dataset":"PanoRadar","video":"static/media/levine_extra-000_train.mp4","n":134,"fps":8,"unit":"Rotation"},{"name":"levine_extra-002","dataset":"PanoRadar","video":"static/media/levine_extra-002_train.mp4","n":242,"fps":8,"unit":"Rotation"},{"name":"moore_extra-001","dataset":"PanoRadar","video":"static/media/moore_extra-001_train.mp4","n":187,"fps":8,"unit":"Rotation"},{"name":"moore_extra-003","dataset":"PanoRadar","video":"static/media/moore_extra-003_train.mp4","n":198,"fps":8,"unit":"Rotation"},{"name":"moore_extra-004","dataset":"PanoRadar","video":"static/media/moore_extra-004_train.mp4","n":212,"fps":8,"unit":"Rotation"},{"name":"skirkanich_extra-002","dataset":"PanoRadar","video":"static/media/skirkanich_extra-002_train.mp4","n":341,"fps":8,"unit":"Rotation"},{"name":"skirkanich-001","dataset":"PanoRadar","video":"static/media/skirkanich-001_train.mp4","n":33,"fps":8,"unit":"Rotation"},{"name":"towne_extra-000","dataset":"PanoRadar","video":"static/media/towne_extra-000_train.mp4","n":122,"fps":8,"unit":"Rotation"},{"name":"towne_extra-001","dataset":"PanoRadar","video":"static/media/towne_extra-001_train.mp4","n":308,"fps":8,"unit":"Rotation"},{"name":"towne_extra-002","dataset":"PanoRadar","video":"static/media/towne_extra-002_train.mp4","n":234,"fps":8,"unit":"Rotation"},{"name":"towne_extra-003","dataset":"PanoRadar","video":"static/media/towne_extra-003_train.mp4","n":379,"fps":8,"unit":"Rotation"},{"name":"levine_1f_w00a","dataset":"TextRadar","video":"static/media/levine_1f_w00a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"levine_1f_w00b","dataset":"TextRadar","video":"static/media/levine_1f_w00b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"levine_north_5f_w03a","dataset":"TextRadar","video":"static/media/levine_north_5f_w03a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"levine_north_5f_w03b","dataset":"TextRadar","video":"static/media/levine_north_5f_w03b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_1f_w00a","dataset":"TextRadar","video":"static/media/moore_1f_w00a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_1f_w00b","dataset":"TextRadar","video":"static/media/moore_1f_w00b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_1f_w02a","dataset":"TextRadar","video":"static/media/moore_1f_w02a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_1f_w02b","dataset":"TextRadar","video":"static/media/moore_1f_w02b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_2f_w01a","dataset":"TextRadar","video":"static/media/moore_2f_w01a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_2f_w01b","dataset":"TextRadar","video":"static/media/moore_2f_w01b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_2f_w03a","dataset":"TextRadar","video":"static/media/moore_2f_w03a_train.mp4","n":102,"fps":8,"unit":"Rotation"},{"name":"moore_2f_w03b","dataset":"TextRadar","video":"static/media/moore_2f_w03b_train.mp4","n":103,"fps":8,"unit":"Rotation"},{"name":"moore_3fa_w01a","dataset":"TextRadar","video":"static/media/moore_3fa_w01a_train.mp4","n":68,"fps":8,"unit":"Rotation"},{"name":"moore_3fa_w01b","dataset":"TextRadar","video":"static/media/moore_3fa_w01b_train.mp4","n":69,"fps":8,"unit":"Rotation"},{"name":"moore_3fc_w00a","dataset":"TextRadar","video":"static/media/moore_3fc_w00a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"moore_3fc_w00b","dataset":"TextRadar","video":"static/media/moore_3fc_w00b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w02a","dataset":"TextRadar","video":"static/media/skirkanich_base_w02a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w02b","dataset":"TextRadar","video":"static/media/skirkanich_base_w02b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w03a","dataset":"TextRadar","video":"static/media/skirkanich_base_w03a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w03b","dataset":"TextRadar","video":"static/media/skirkanich_base_w03b_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w04a","dataset":"TextRadar","video":"static/media/skirkanich_base_w04a_train.mp4","n":78,"fps":8,"unit":"Rotation"},{"name":"skirkanich_base_w04b","dataset":"TextRadar","video":"static/media/skirkanich_base_w04b_train.mp4","n":79,"fps":8,"unit":"Rotation"},{"name":"towne_2f_along_w01a","dataset":"TextRadar","video":"static/media/towne_2f_along_w01a_train.mp4","n":75,"fps":8,"unit":"Rotation"},{"name":"towne_2f_along_w01b","dataset":"TextRadar","video":"static/media/towne_2f_along_w01b_train.mp4","n":75,"fps":8,"unit":"Rotation"}],"heldout":[{"name":"levine_1f_w00a","dataset":"TextRadar","video":"static/media/levine_1f_w00a_heldout.mp4","n":16,"fps":8,"unit":"Held-out view"},{"name":"levine_1f_w00b","dataset":"TextRadar","video":"static/media/levine_1f_w00b_heldout.mp4","n":9,"fps":8,"unit":"Held-out view"},{"name":"levine_north_5f_w03a","dataset":"TextRadar","video":"static/media/levine_north_5f_w03a_heldout.mp4","n":9,"fps":8,"unit":"Held-out view"},{"name":"levine_north_5f_w03b","dataset":"TextRadar","video":"static/media/levine_north_5f_w03b_heldout.mp4","n":15,"fps":8,"unit":"Held-out view"},{"name":"moore_1f_w00a","dataset":"TextRadar","video":"static/media/moore_1f_w00a_heldout.mp4","n":33,"fps":8,"unit":"Held-out view"},{"name":"moore_1f_w00b","dataset":"TextRadar","video":"static/media/moore_1f_w00b_heldout.mp4","n":34,"fps":8,"unit":"Held-out view"},{"name":"moore_1f_w02a","dataset":"TextRadar","video":"static/media/moore_1f_w02a_heldout.mp4","n":17,"fps":8,"unit":"Held-out view"},{"name":"moore_1f_w02b","dataset":"TextRadar","video":"static/media/moore_1f_w02b_heldout.mp4","n":23,"fps":8,"unit":"Held-out view"},{"name":"moore_2f_w01a","dataset":"TextRadar","video":"static/media/moore_2f_w01a_heldout.mp4","n":5,"fps":8,"unit":"Held-out view"},{"name":"moore_2f_w01b","dataset":"TextRadar","video":"static/media/moore_2f_w01b_heldout.mp4","n":18,"fps":8,"unit":"Held-out view"},{"name":"moore_2f_w03a","dataset":"TextRadar","video":"static/media/moore_2f_w03a_heldout.mp4","n":11,"fps":8,"unit":"Held-out view"},{"name":"moore_2f_w03b","dataset":"TextRadar","video":"static/media/moore_2f_w03b_heldout.mp4","n":25,"fps":8,"unit":"Held-out view"},{"name":"moore_3fa_w01a","dataset":"TextRadar","video":"static/media/moore_3fa_w01a_heldout.mp4","n":17,"fps":8,"unit":"Held-out view"},{"name":"moore_3fa_w01b","dataset":"TextRadar","video":"static/media/moore_3fa_w01b_heldout.mp4","n":19,"fps":8,"unit":"Held-out view"},{"name":"moore_3fc_w00a","dataset":"TextRadar","video":"static/media/moore_3fc_w00a_heldout.mp4","n":18,"fps":8,"unit":"Held-out view"},{"name":"moore_3fc_w00b","dataset":"TextRadar","video":"static/media/moore_3fc_w00b_heldout.mp4","n":21,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w02a","dataset":"TextRadar","video":"static/media/skirkanich_base_w02a_heldout.mp4","n":25,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w02b","dataset":"TextRadar","video":"static/media/skirkanich_base_w02b_heldout.mp4","n":23,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w03a","dataset":"TextRadar","video":"static/media/skirkanich_base_w03a_heldout.mp4","n":17,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w03b","dataset":"TextRadar","video":"static/media/skirkanich_base_w03b_heldout.mp4","n":18,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w04a","dataset":"TextRadar","video":"static/media/skirkanich_base_w04a_heldout.mp4","n":8,"fps":8,"unit":"Held-out view"},{"name":"skirkanich_base_w04b","dataset":"TextRadar","video":"static/media/skirkanich_base_w04b_heldout.mp4","n":43,"fps":8,"unit":"Held-out view"},{"name":"towne_2f_along_w01a","dataset":"TextRadar","video":"static/media/towne_2f_along_w01a_heldout.mp4","n":2,"fps":8,"unit":"Held-out view"},{"name":"towne_2f_along_w01b","dataset":"TextRadar","video":"static/media/towne_2f_along_w01b_heldout.mp4","n":2,"fps":8,"unit":"Held-out view"}],"stills":[{"name":"3401_Walnut-005","dataset":"PanoRadar","file":"static/stills/3401_Walnut-005.jpg"},{"name":"leidy_lab-002","dataset":"PanoRadar","file":"static/stills/leidy_lab-002.jpg"},{"name":"leidy_lab-006","dataset":"PanoRadar","file":"static/stills/leidy_lab-006.jpg"},{"name":"leidy_lab-008","dataset":"PanoRadar","file":"static/stills/leidy_lab-008.jpg"},{"name":"leidy_lab-009","dataset":"PanoRadar","file":"static/stills/leidy_lab-009.jpg"},{"name":"levine_extra-000","dataset":"PanoRadar","file":"static/stills/levine_extra-000.jpg"},{"name":"levine_extra-002","dataset":"PanoRadar","file":"static/stills/levine_extra-002.jpg"},{"name":"moore_extra-001","dataset":"PanoRadar","file":"static/stills/moore_extra-001.jpg"},{"name":"moore_extra-003","dataset":"PanoRadar","file":"static/stills/moore_extra-003.jpg"},{"name":"moore_extra-004","dataset":"PanoRadar","file":"static/stills/moore_extra-004.jpg"},{"name":"skirkanich_extra-002","dataset":"PanoRadar","file":"static/stills/skirkanich_extra-002.jpg"},{"name":"skirkanich-001","dataset":"PanoRadar","file":"static/stills/skirkanich-001.jpg"},{"name":"towne_extra-000","dataset":"PanoRadar","file":"static/stills/towne_extra-000.jpg"},{"name":"towne_extra-001","dataset":"PanoRadar","file":"static/stills/towne_extra-001.jpg"},{"name":"towne_extra-002","dataset":"PanoRadar","file":"static/stills/towne_extra-002.jpg"},{"name":"levine_1f_w00a","dataset":"TextRadar","file":"static/stills/levine_1f_w00a.jpg"},{"name":"levine_1f_w00b","dataset":"TextRadar","file":"static/stills/levine_1f_w00b.jpg"},{"name":"levine_north_5f_w03a","dataset":"TextRadar","file":"static/stills/levine_north_5f_w03a.jpg"},{"name":"levine_north_5f_w03b","dataset":"TextRadar","file":"static/stills/levine_north_5f_w03b.jpg"},{"name":"moore_1f_w00a","dataset":"TextRadar","file":"static/stills/moore_1f_w00a.jpg"},{"name":"moore_1f_w00b","dataset":"TextRadar","file":"static/stills/moore_1f_w00b.jpg"},{"name":"moore_1f_w02a","dataset":"TextRadar","file":"static/stills/moore_1f_w02a.jpg"},{"name":"moore_1f_w02b","dataset":"TextRadar","file":"static/stills/moore_1f_w02b.jpg"},{"name":"moore_2f_w01b","dataset":"TextRadar","file":"static/stills/moore_2f_w01b.jpg"},{"name":"moore_2f_w03a","dataset":"TextRadar","file":"static/stills/moore_2f_w03a.jpg"},{"name":"moore_2f_w03b","dataset":"TextRadar","file":"static/stills/moore_2f_w03b.jpg"},{"name":"moore_3fa_w01b","dataset":"TextRadar","file":"static/stills/moore_3fa_w01b.jpg"},{"name":"moore_3fc_w00a","dataset":"TextRadar","file":"static/stills/moore_3fc_w00a.jpg"},{"name":"moore_3fc_w00b","dataset":"TextRadar","file":"static/stills/moore_3fc_w00b.jpg"},{"name":"skirkanich_base_w02a","dataset":"TextRadar","file":"static/stills/skirkanich_base_w02a.jpg"},{"name":"skirkanich_base_w02b","dataset":"TextRadar","file":"static/stills/skirkanich_base_w02b.jpg"},{"name":"skirkanich_base_w03a","dataset":"TextRadar","file":"static/stills/skirkanich_base_w03a.jpg"},{"name":"skirkanich_base_w03b","dataset":"TextRadar","file":"static/stills/skirkanich_base_w03b.jpg"},{"name":"skirkanich_base_w04a","dataset":"TextRadar","file":"static/stills/skirkanich_base_w04a.jpg"},{"name":"skirkanich_base_w04b","dataset":"TextRadar","file":"static/stills/skirkanich_base_w04b.jpg"},{"name":"towne_2f_along_w01a","dataset":"TextRadar","file":"static/stills/towne_2f_along_w01a.jpg"},{"name":"towne_2f_along_w01b","dataset":"TextRadar","file":"static/stills/towne_2f_along_w01b.jpg"}],"startfinal":[]};</script>
+<script src="./static/js/page.js"></script>
+<script src="./static/js/related.js"></script>
+<script src="./static/js/pair_sync.js"></script>
+<script src="./static/js/viewer_hint.js"></script>
+<script src="./static/js/vendor/three.min.js"></script>
+<script src="./static/js/vendor/OrbitControls.js"></script>
+<script src="./static/js/viewer.js"></script>
+<script src="./static/js/videos.js"></script>
+<script src="./static/js/stills.js"></script>
 </body>
 </html>
